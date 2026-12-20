@@ -125,6 +125,7 @@ header.top nav a{color:var(--soft);text-decoration:none}header.top nav a:hover{c
 .panel h2{font-size:22px;margin:0 0 6px}.panel>p{color:var(--soft);margin:0 0 16px;font-size:15px}
 form{display:grid;gap:10px}
 label{font-size:14px;font-weight:600;color:var(--ink);display:grid;gap:4px}
+form input[type=file]{padding:8px;background:var(--bg)}
 form input,form select,form textarea{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;min-height:44px;width:100%;background:#fff;color:var(--ink)}
 form textarea{min-height:88px;resize:vertical}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -155,12 +156,13 @@ form textarea{min-height:88px;resize:vertical}
   </div>
   <div class="panel" id="candidates">
     <h2>For candidates: join the bench</h2>
-    <p>For operators who want to run a real P&L at a smaller company. Applying takes some effort on purpose. Chris reviews every application. If it fits, you are invited to an onboarding call, and accepted members are introduced to a few vetted roles at a time.</p>
-    <form name="candidate-bench" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="fcand">
+    <p>For operators who want to run a real P&L at a smaller company. Applying takes some effort on purpose, and a resume is required. Chris reviews every application. If it fits, you are invited to an onboarding call, and accepted members are introduced to a few vetted roles at a time.</p>
+    <form name="candidate-bench" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" id="fcand">
       <input type="hidden" name="form-name" value="candidate-bench">
       <p class="hp"><label>Leave blank <input name="bot-field" id="c-bot"></label></p>
       <div class="row2"><label>Your name<input id="c-name" name="name" required autocomplete="name"></label><label>Email<input id="c-email" name="email" type="email" required autocomplete="email"></label></div>
       <label>LinkedIn profile<input id="c-li" name="linkedin" type="url" required placeholder="https://www.linkedin.com/in/"></label>
+      <label>Resume (PDF or Word, up to 8 MB)<input id="c-resume" name="resume" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
       <label>Largest P&L or team you've run, and where<textarea id="c-pl" name="pl_experience" required placeholder="Revenue, headcount, your role and what changed while you ran it"></textarea></label>
       <label>Why a smaller, owner-run company?<textarea id="c-why" name="why_small" required></textarea></label>
       <label>Interested in an ownership path?<select id="c-own" name="ownership_interest"><option value="">Select</option><option>Yes, equity or earn-in matters to me</option><option>Open to it</option><option>No, leadership role only</option></select></label>
@@ -261,8 +263,11 @@ function hook(fid,mid,ok){
   const f=$(fid);
   f.addEventListener('submit',e=>{
     e.preventDefault();
-    const body=new URLSearchParams(new FormData(f)).toString();
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body})
+    const file=f.querySelector('input[type=file]')?.files?.[0];
+    if(file&&file.size>8*1024*1024){$(mid).textContent='Your resume is over 8 MB. Please upload a smaller PDF.';return}
+    const fd=new FormData(f);
+    const opts=f.enctype==='multipart/form-data'?{method:'POST',body:fd}:{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()};
+    fetch('/',opts)
       .then(r=>{if(!r.ok)throw 0;f.reset();$(mid).innerHTML=ok})
       .catch(()=>{$(mid).textContent='This form goes live once the page is on jobs.drftadvisory.com.'});
   });
