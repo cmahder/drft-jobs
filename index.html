@@ -139,14 +139,15 @@ form textarea{min-height:88px;resize:vertical}
   <p class="lead">Two ways into the DRFT network. Both get a personal reply from Chris.</p>
   <div class="panel" id="owners">
     <h2>For owners: get a role vetted</h2>
-    <p>Hiring a GM, a sales leader, an operations leader or a successor? Tell us about the role. We'll do a short onboarding call to confirm the details, then list it confidentially to our screened candidate bench and send you a short slate of candidates. No fee to list.</p>
-    <form name="vetted-role" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="fowner">
+    <p>Hiring a GM, a sales leader, an operations leader or a successor? Tell us about the role and attach the job description. We'll do a short onboarding call to confirm the details, then list it confidentially to our screened candidate bench and send you a short slate of candidates. No fee to list.</p>
+    <form name="vetted-role" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" id="fowner">
       <input type="hidden" name="form-name" value="vetted-role">
       <p class="hp"><label>Leave blank <input name="bot-field" id="o-bot"></label></p>
       <div class="row2"><label>Your name<input id="o-name" name="name" required autocomplete="name"></label><label>Email<input id="o-email" name="email" type="email" required autocomplete="email"></label></div>
       <div class="row2"><label>Company<input id="o-co" name="company" required autocomplete="organization"></label><label>Company website<input id="o-web" name="website" type="url" placeholder="https://"></label></div>
       <div class="row2"><label>Role you're hiring<input id="o-role" name="role" required placeholder="e.g. General Manager"></label>
       <label>Annual revenue<select id="o-rev" name="revenue" required><option value="">Select</option><option>Under $5mm</option><option>$5–20mm</option><option>$20–50mm</option><option>$50–100mm</option><option>$100mm+</option></select></label></div>
+      <label>Job description (PDF or Word, up to 8 MB)<input id="o-jd" name="job_description" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
       <label>Path for this person<select id="o-path" name="path"><option value="">Select</option><option>Equity or earn-in</option><option>Succession to run the business</option><option>Leadership hire, no equity</option><option>Not sure yet</option></select></label>
       <label class="agree"><input type="checkbox" id="o-agree" name="agree_rules" value="yes" required> I agree to the <a href="#rules">rules of engagement</a> for owners.</label>
       <button class="btn" type="submit">Submit and book onboarding call</button>
@@ -264,7 +265,7 @@ function hook(fid,mid,ok){
   f.addEventListener('submit',e=>{
     e.preventDefault();
     const file=f.querySelector('input[type=file]')?.files?.[0];
-    if(file&&file.size>8*1024*1024){$(mid).textContent='Your resume is over 8 MB. Please upload a smaller PDF.';return}
+    if(file&&file.size>8*1024*1024){$(mid).textContent='That file is over 8 MB. Please upload a smaller PDF.';return}
     const fd=new FormData(f);
     const opts=f.enctype==='multipart/form-data'?{method:'POST',body:fd}:{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()};
     fetch('/',opts)
