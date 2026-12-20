@@ -29,7 +29,7 @@ header.top nav a{color:var(--soft);text-decoration:none}header.top nav a:hover{c
 </style>
 <header class="top"><div class="wrap">
   <a href="https://www.drftadvisory.com" aria-label="DRFT Advisory home"><img src="assets/drft-logo.png" alt="DRFT Advisory"></a>
-  <nav><a href="#vetted">Vetted roles</a><a href="#owners">For owners</a><a href="#candidates">For candidates</a><a href="#roles">Industry listings</a><a href="https://deals.drftadvisory.com">Deal trackers</a></nav>
+  <nav><a href="#vetted">Vetted roles</a><a href="#rules">Rules</a><a href="#owners">For owners</a><a href="#candidates">For candidates</a><a href="#roles">Industry listings</a><a href="https://deals.drftadvisory.com">Deal trackers</a></nav>
 </div></header>
 
 <style>
@@ -73,7 +73,48 @@ header.top nav a{color:var(--soft);text-decoration:none}header.top nav a:hover{c
 </div></section>
 
 <style>
-.two{background:#eef2f7;border-bottom:4px solid var(--navy);padding:28px 0 40px}
+.roe{background:#fff;padding:36px 0 8px}
+.roe h2{font-size:24px;margin:0 0 4px}.roe .sub{color:var(--soft);margin:0 0 20px;font-size:15px;max-width:72ch}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.rcol{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:10px;padding:18px 20px}
+.rcol.drft{border-top-color:var(--teal)}
+.rcol h3{font-size:17px;margin:0 0 10px}
+.rcol ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;color:var(--ink)}
+.rcol li b{color:var(--navy)}
+.strike{margin:16px 0 0;font-size:14px;color:var(--soft)}
+</style>
+<section class="roe" id="rules"><div class="wrap">
+  <h2>Rules of engagement</h2>
+  <p class="sub">The vetted network only works if both sides take it seriously. Everyone who joins agrees to these rules.</p>
+  <div class="rgrid">
+    <div class="rcol"><h3>Owners agree to</h3><ol>
+      <li><b>List real roles only.</b> The position is approved, the budget is set, and you will hire the right person.</li>
+      <li><b>Be upfront on terms.</b> Share the pay range and the path (equity, earn-in, succession or none) before listing, and tell us if either changes.</li>
+      <li><b>Answer every introduction within 5 business days</b>: yes, no or questions, with a short reason for a no.</li>
+      <li><b>Keep candidate details confidential.</b> Use them only for this role, and don't contact a candidate's current employer.</li>
+      <li><b>Close the loop.</b> Tell us when the role is filled, paused or changed so it comes down the same week.</li>
+    </ol></div>
+    <div class="rcol"><h3>Candidates agree to</h3><ol>
+      <li><b>Pursue up to 3 roles at a time.</b> Introductions are limited so every one gets real attention.</li>
+      <li><b>Only raise your hand for roles you would take</b> at the posted pay, location and terms.</li>
+      <li><b>Keep company details confidential.</b> What you learn after mutual interest stays private, and you don't contact the company's employees, customers or competitors about it.</li>
+      <li><b>Answer requests within 3 business days</b>, and withdraw promptly if your situation changes.</li>
+      <li><b>Represent your background accurately</b> and provide references before a final interview.</li>
+    </ol></div>
+    <div class="rcol drft"><h3>DRFT commits to</h3><ol>
+      <li><b>Talk to every owner before a role is listed</b> and confirm pay, scope and path.</li>
+      <li><b>Review every candidate personally</b>, with a screening call before anyone joins the bench.</li>
+      <li><b>Stay anonymous until both sides opt in.</b> Names are exchanged only on mutual interest.</li>
+      <li><b>Never share your information</b> with anyone without your consent.</li>
+      <li><b>Give honest feedback both ways</b>, and take down any role with no update for 60 days.</li>
+    </ol></div>
+  </div>
+  <p class="strike">Missing these commitments twice means removal from the network, for owners and candidates alike.</p>
+</div></section>
+
+<style>
+.two{background:#fff;border-bottom:4px solid var(--navy);padding:20px 0 40px}
 .two .lead{grid-column:1/-1;margin:0;color:var(--soft);font-size:15px}
 .two .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 @media(max-width:820px){.two .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -87,6 +128,7 @@ form textarea{min-height:88px;resize:vertical}
 @media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
 .msg{font-size:14px;color:var(--teal);font-weight:600;min-height:1.2em;margin:0}
 .hp{position:absolute;left:-9999px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--soft)}.agree input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
 </style>
 <section class="two"><div class="wrap">
   <p class="lead">Two ways into the DRFT network. Both get a personal reply from Chris.</p>
@@ -101,6 +143,7 @@ form textarea{min-height:88px;resize:vertical}
       <div class="row2"><label>Role you're hiring<input id="o-role" name="role" required placeholder="e.g. General Manager"></label>
       <label>Annual revenue<select id="o-rev" name="revenue" required><option value="">Select</option><option>Under $5mm</option><option>$5–20mm</option><option>$20–50mm</option><option>$50–100mm</option><option>$100mm+</option></select></label></div>
       <label>Path for this person<select id="o-path" name="path"><option value="">Select</option><option>Equity or earn-in</option><option>Succession to run the business</option><option>Leadership hire, no equity</option><option>Not sure yet</option></select></label>
+      <label class="agree"><input type="checkbox" id="o-agree" name="agree_rules" value="yes" required> I agree to the <a href="#rules">rules of engagement</a> for owners.</label>
       <button class="btn" type="submit">Request a vetting call</button>
       <p class="msg" id="omsg" role="status"></p>
     </form>
@@ -116,6 +159,7 @@ form textarea{min-height:88px;resize:vertical}
       <label>Largest P&L or team you've run, and where<textarea id="c-pl" name="pl_experience" required placeholder="Revenue, headcount, your role and what changed while you ran it"></textarea></label>
       <label>Why a smaller, owner-run company?<textarea id="c-why" name="why_small" required></textarea></label>
       <label>Interested in an ownership path?<select id="c-own" name="ownership_interest"><option value="">Select</option><option>Yes, equity or earn-in matters to me</option><option>Open to it</option><option>No, leadership role only</option></select></label>
+      <label class="agree"><input type="checkbox" id="c-agree" name="agree_rules" value="yes" required> I agree to the <a href="#rules">rules of engagement</a> for candidates.</label>
       <button class="btn" type="submit">Apply to the bench</button>
       <p class="msg" id="cmsg" role="status"></p>
     </form>
