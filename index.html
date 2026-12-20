@@ -129,6 +129,7 @@ form input,form select,form textarea{font:inherit;font-size:16px;padding:9px 12p
 form textarea{min-height:88px;resize:vertical}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 @media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+.alt{font-size:14px;color:var(--soft);margin:0}
 .msg{font-size:14px;color:var(--teal);font-weight:600;min-height:1.2em;margin:0}
 .hp{position:absolute;left:-9999px}
 .agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--soft)}.agree input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
@@ -137,7 +138,7 @@ form textarea{min-height:88px;resize:vertical}
   <p class="lead">Two ways into the DRFT network. Both get a personal reply from Chris.</p>
   <div class="panel" id="owners">
     <h2>For owners: get a role vetted</h2>
-    <p>Hiring a GM, a sales leader, an operations leader or a successor? Tell us about the role. We'll do a short call to confirm the details, then list it confidentially to our screened candidate bench and send you a short slate of candidates. No fee to list.</p>
+    <p>Hiring a GM, a sales leader, an operations leader or a successor? Tell us about the role. We'll do a short onboarding call to confirm the details, then list it confidentially to our screened candidate bench and send you a short slate of candidates. No fee to list.</p>
     <form name="vetted-role" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="fowner">
       <input type="hidden" name="form-name" value="vetted-role">
       <p class="hp"><label>Leave blank <input name="bot-field" id="o-bot"></label></p>
@@ -147,8 +148,9 @@ form textarea{min-height:88px;resize:vertical}
       <label>Annual revenue<select id="o-rev" name="revenue" required><option value="">Select</option><option>Under $5mm</option><option>$5–20mm</option><option>$20–50mm</option><option>$50–100mm</option><option>$100mm+</option></select></label></div>
       <label>Path for this person<select id="o-path" name="path"><option value="">Select</option><option>Equity or earn-in</option><option>Succession to run the business</option><option>Leadership hire, no equity</option><option>Not sure yet</option></select></label>
       <label class="agree"><input type="checkbox" id="o-agree" name="agree_rules" value="yes" required> I agree to the <a href="#rules">rules of engagement</a> for owners.</label>
-      <button class="btn" type="submit">Request a vetting call</button>
+      <button class="btn" type="submit">Submit and book onboarding call</button>
       <p class="msg" id="omsg" role="status"></p>
+      <p class="alt">Prefer to talk first? <a href="https://calendly.com/chris-drftadvisory/employer-onboarding" target="_blank" rel="noopener">Book an employer onboarding call</a> directly.</p>
     </form>
   </div>
   <div class="panel" id="candidates">
@@ -261,11 +263,11 @@ function hook(fid,mid,ok){
     e.preventDefault();
     const body=new URLSearchParams(new FormData(f)).toString();
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body})
-      .then(r=>{if(!r.ok)throw 0;f.reset();$(mid).textContent=ok})
+      .then(r=>{if(!r.ok)throw 0;f.reset();$(mid).innerHTML=ok})
       .catch(()=>{$(mid).textContent='This form goes live once the page is on jobs.drftadvisory.com.'});
   });
 }
-hook('fowner','omsg','Thanks. We will reach out within two business days to set up a short call.');
+hook('fowner','omsg','Thanks, we have your details. Book your onboarding call now: <a href="https://calendly.com/chris-drftadvisory/employer-onboarding" target="_blank" rel="noopener">pick a time</a>.');
 hook('fcand','cmsg','Thanks. We review every application and will follow up by email.');
 }
 </script>
