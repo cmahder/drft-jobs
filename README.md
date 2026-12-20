@@ -10,4 +10,4 @@ Building products leadership job board for DRFT Advisory, served at jobs.drftadv
 ## Calendly links
 - Employer onboarding (public, on the owner form): https://calendly.com/chris-drftadvisory/employer-onboarding
 - Candidate onboarding (not on the page; send only after an application is reviewed and approved): https://calendly.com/chris-drftadvisory/candidate-onboarding
-- First call, owner and candidate: not set up yet
+- First call, owner and candidate (not on the page; send only after an owner says yes, with the candidate ID in the intake question): https://calendly.com/chris-drftadvisory/drft-employer-candidate-intro
