@@ -1,0 +1,8 @@
+# DRFT jobs board
+
+Building products leadership job board for DRFT Advisory, served at jobs.drftadvisory.com by Netlify.
+
+- `index.html`: the page. Reads listings from `data/jobs.json`; no build step.
+- `data/jobs.json`: `vetted` (owner-confirmed roles; `status` is `pending` or `live`) and `jobs` (aggregated public postings, each linking to the original listing). The weekly n8n refresh rewrites this file only.
+- Listing rules: leadership titles only (GM, Branch Manager, President, COO, VP/Director of Ops, Controller), lower middle market building products distributors and manufacturers; drop roles older than 45 days unless the source shows them still open. Don't scrape LinkedIn or Indeed.
+- Forms (Netlify Forms): `vetted-role` (owners) and `candidate-bench` (candidates).
