@@ -170,6 +170,7 @@ form textarea{min-height:88px;resize:vertical}
       <label class="agree"><input type="checkbox" id="c-agree" name="agree_rules" value="yes" required> I agree to the <a href="#rules">rules of engagement</a> for candidates.</label>
       <button class="btn" type="submit">Apply to the bench</button>
       <p class="msg" id="cmsg" role="status"></p>
+      <p class="alt">Prefer to talk first? <a href="https://calendly.com/chris-drftadvisory/candidate-onboarding" target="_blank" rel="noopener">Book a candidate onboarding call</a> directly.</p>
     </form>
   </div>
 </div></section>
@@ -274,7 +275,7 @@ function hook(fid,mid,ok){
   });
 }
 hook('fowner','omsg','Thanks, we have your details. Book your onboarding call now: <a href="https://calendly.com/chris-drftadvisory/employer-onboarding" target="_blank" rel="noopener">pick a time</a>.');
-hook('fcand','cmsg','Thanks. Chris reviews every application personally. If it is a fit, you will get an email with a link to book your candidate onboarding call.');
+hook('fcand','cmsg','Thanks, we have your application. Book your candidate onboarding call now: <a href="https://calendly.com/chris-drftadvisory/candidate-onboarding" target="_blank" rel="noopener">pick a time</a>.');
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
